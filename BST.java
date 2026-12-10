@@ -1,21 +1,7 @@
-class Node{
-    int key;
-    Node left, right;
-
-    public Node(int item)
-    {
-        key = item;
-        left = right = null;
-    }
-
-}
-
-//Create a class called BST.java with the following starter code:
-
-
-
+import java.util.ArrayList;
 public class BST {
-    Node root;
+
+Node root;
 
     /**
      * Precondition: None.
@@ -24,6 +10,85 @@ public class BST {
     public BST() {
         root = null;
     }
+
+
+    //Add the following functions to your BST
+ //Please use this code to verify your tree integrity
+    public boolean isBSTOrNot() {
+        return isBSTOrNot(this.root, Integer.MIN_VALUE, Integer.MAX_VALUE);
+    }
+
+    private boolean isBSTOrNot(Node root, int minValue, int maxValue) {
+        // check for root is not null or not
+        if (root == null) {
+            return true;
+        }
+        // check for current node value with left node value and right node value and recursively check for left sub tree and right sub tree
+        if(root.key >= minValue && root.key <= maxValue && isBSTOrNot(root.left, minValue, root.key) && isBSTOrNot(root.right, root.key, maxValue)){
+            return true;
+        }
+        return false;
+    }
+
+
+   // please use the following pieces of code to display your tree in a more easy to follow style (Note* you'll need to place the Trunk class in it's own file)
+    public static void showTrunks(Trunk p)
+    {
+        if (p == null) {
+            return;
+        }
+ 
+        showTrunks(p.prev);
+        System.out.print(p.str);
+    }
+ 
+    public void printTree(){
+        printTree(root, null, false);
+    }
+
+    private void printTree(Node root, Trunk prev, boolean isLeft)
+    {
+        if (root == null) {
+            return;
+        }
+ 
+        String prev_str = "    ";
+        Trunk trunk = new Trunk(prev, prev_str);
+ 
+        printTree(root.right, trunk, true);
+ 
+        if (prev == null) {
+            trunk.str = "———";
+        }
+        else if (isLeft) {
+            trunk.str = ".———";
+            prev_str = "   |";
+        }
+        else {
+            trunk.str = "`———";
+            prev.str = prev_str;
+        }
+ 
+        showTrunks(trunk);
+        System.out.println(" " + root.key);
+ 
+        if (prev != null) {
+            prev.str = prev_str;
+        }
+        trunk.str = "   |";
+ 
+        printTree(root.left, trunk, false);
+    }
+
+
+
+
+//Create a class called BST.java with the following starter code:
+
+
+
+
+  
 
      //Precondition: key is a valid integer.
      //Postcondition: Inserts key into the BST
@@ -51,7 +116,7 @@ public class BST {
 
         return current;
     }
-}
+
 
      //Precondition: key is a integer.
       //Postcondition: Returns true if key exists in the BST, false otherwise.
@@ -77,7 +142,7 @@ public class BST {
     }
 
 
-public void remove(int key) {
+        public void remove(int key) {
         root = removeHelper(root, key);
     }
 
@@ -119,9 +184,34 @@ public void remove(int key) {
 
 
     public String toString(){
+        ArrayList<ArrayList<Integer>>result = new ArrayList();
+        toStringHelper(root, 0, result);
+        String Jian = "";
+        for(int i =0;i<ArrayList.size();i++){
+            for(int i )
+        }
 
     }
 
+
+    private void toStringHelper(Node node, int level, ArrayList<ArrayList<Integer>> output){
+        if(level>=output.size()){
+            output.add(new ArrayList<>());
+        }
+        output.get(level).add(node.key);
+        toStringHelper(node.left,level+1,output);
+        toStringHelper(node.right,level+1,output);
+
+    }
+
+    public static void main(String []args){
+        BST whatever = new BST();
+        whatever.insert(20);
+        System.out.println(whatever);
+        whatever.printTree();
+
+    }
+}
 
 
 
