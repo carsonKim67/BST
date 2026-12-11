@@ -182,19 +182,30 @@ Node root;
     }
 
 
-
+    //Pre con: none
+    //post con: string of BST is returned
     public String toString(){
-        ArrayList<ArrayList<Integer>>result = new ArrayList();
-        toStringHelper(root, 0, result);
-        String Jian = "";
-        for(int i =0;i<ArrayList.size();i++){
-            for(int i )
+    ArrayList<ArrayList<Integer>> result = new ArrayList<>();
+    toStringHelper(root, 0, result);
+    String jian = "";
+    
+    for (int i = 0; i < result.size(); i++) {
+        for (int j = 0; j < result.get(i).size(); j++) {
+            jian += result.get(i).get(j) + " ";
+        }
+            jian += "\n";
+    }
+    
+    return jian;
+}
+
+    //pre con: valid tree
+    //post con:output is returned with the nodes of each level separated
+    private void toStringHelper(Node node, int level, ArrayList<ArrayList<Integer>> output){
+        if (node == null) {
+        return;
         }
 
-    }
-
-
-    private void toStringHelper(Node node, int level, ArrayList<ArrayList<Integer>> output){
         if(level>=output.size()){
             output.add(new ArrayList<>());
         }
@@ -207,9 +218,12 @@ Node root;
     public static void main(String []args){
         BST whatever = new BST();
         whatever.insert(20);
-        System.out.println(whatever);
+        whatever.insert(50);
+        whatever.insert(40);
+        whatever.insert(10);
+        whatever.insert(12);
         whatever.printTree();
-
+        whatever.toString();
     }
 }
 
