@@ -195,7 +195,8 @@ Node root;
         }
             jian += "\n";
     }
-    
+
+
     return jian;
 }
 
@@ -212,6 +213,22 @@ Node root;
         output.get(level).add(node.key);
         toStringHelper(node.left,level+1,output);
         toStringHelper(node.right,level+1,output);
+
+    }
+    // rotates the tree such that the subRoot is replaced with it's right child with subRoot becoming the left child of the new subRoot. prev now points to the new subRoot.
+
+    private void rotateLeft(Node subRoot, Node prev){
+        Node temp;
+        Node prev;
+        Node curr;
+        Node next;
+    }
+
+
+
+// rotates the tree such that the subRoot is replaced with it's left child with subRoot becoming the right child of the new subRoot. prev now points to the new subRoot.
+
+    private void rotateRight(Node subRoot, Node prev){
 
     }
 
