@@ -213,7 +213,13 @@ public class BST {
         newRoot.left=subRoot;
 
         if(prev==null){
-             
+            root = newRoot;
+        }
+        if(prev.right==subRoot){
+            prev.right=newRoot;
+        }
+        if(prev.left==subRoot){
+            prev.left=newRoot;
         }
     }
 
@@ -222,7 +228,19 @@ public class BST {
     // new subRoot.
 
     private void rotateRight(Node subRoot, Node prev) {
+        Node newRoot=subRoot.left;
+        subRoot.left=newRoot.right;
+        newRoot.left=subRoot;
 
+        if(prev==null){
+        root = newRoot;
+        }
+        if(prev.right==subRoot){
+            prev.right=newRoot;
+        }
+        if(prev.left==subRoot){
+            prev.left=newRoot;
+        }
     }
 
     public static void main(String[] args) {
