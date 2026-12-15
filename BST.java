@@ -1,7 +1,8 @@
 import java.util.ArrayList;
+
 public class BST {
 
-Node root;
+    Node root;
 
     /**
      * Precondition: None.
@@ -11,9 +12,8 @@ Node root;
         root = null;
     }
 
-
-    //Add the following functions to your BST
- //Please use this code to verify your tree integrity
+    // Add the following functions to your BST
+    // Please use this code to verify your tree integrity
     public boolean isBSTOrNot() {
         return isBSTOrNot(this.root, Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
@@ -23,91 +23,82 @@ Node root;
         if (root == null) {
             return true;
         }
-        // check for current node value with left node value and right node value and recursively check for left sub tree and right sub tree
-        if(root.key >= minValue && root.key <= maxValue && isBSTOrNot(root.left, minValue, root.key) && isBSTOrNot(root.right, root.key, maxValue)){
+        // check for current node value with left node value and right node value and
+        // recursively check for left sub tree and right sub tree
+        if (root.key >= minValue && root.key <= maxValue && isBSTOrNot(root.left, minValue, root.key)
+                && isBSTOrNot(root.right, root.key, maxValue)) {
             return true;
         }
         return false;
     }
 
-
-   // please use the following pieces of code to display your tree in a more easy to follow style (Note* you'll need to place the Trunk class in it's own file)
-    public static void showTrunks(Trunk p)
-    {
+    // please use the following pieces of code to display your tree in a more easy
+    // to follow style (Note* you'll need to place the Trunk class in it's own file)
+    public static void showTrunks(Trunk p) {
         if (p == null) {
             return;
         }
- 
+
         showTrunks(p.prev);
         System.out.print(p.str);
     }
- 
-    public void printTree(){
+
+    public void printTree() {
         printTree(root, null, false);
     }
 
-    private void printTree(Node root, Trunk prev, boolean isLeft)
-    {
+    private void printTree(Node root, Trunk prev, boolean isLeft) {
         if (root == null) {
             return;
         }
- 
+
         String prev_str = "    ";
         Trunk trunk = new Trunk(prev, prev_str);
- 
+
         printTree(root.right, trunk, true);
- 
+
         if (prev == null) {
             trunk.str = "———";
-        }
-        else if (isLeft) {
+        } else if (isLeft) {
             trunk.str = ".———";
             prev_str = "   |";
-        }
-        else {
+        } else {
             trunk.str = "`———";
             prev.str = prev_str;
         }
- 
+
         showTrunks(trunk);
         System.out.println(" " + root.key);
- 
+
         if (prev != null) {
             prev.str = prev_str;
         }
         trunk.str = "   |";
- 
+
         printTree(root.left, trunk, false);
     }
 
+    // Create a class called BST.java with the following starter code:
 
-
-
-//Create a class called BST.java with the following starter code:
-
-
-
-
-  
-
-     //Precondition: key is a valid integer.
-     //Postcondition: Inserts key into the BST
+    // Precondition: key is a valid integer.
+    // Postcondition: Inserts key into the BST
     void insert(int key) {
         root = insertHelper(root, key);
     }
 
-
-     //Precondition: current is null or the root of a valid BST subtree; key is an integer.
-     //Postcondition: Recursively finds the proper null spot for key, creates a new Node,
-     //and returns the updated subtree root.
+    // Precondition: current is null or the root of a valid BST subtree; key is an
+    // integer.
+    // Postcondition: Recursively finds the proper null spot for key, creates a new
+    // Node,
+    // and returns the updated subtree root.
 
     private Node insertHelper(Node current, int key) {
-        //empty spot where the new node belongs
+        // empty spot where the new node belongs
         if (current == null) {
             return new Node(key);
         }
 
-        //go left if smaller, right if larger
+        // go left if smaller, right if larger
         if (key < current.key) {
             current.left = insertHelper(current.left, key);
         } else if (key > current.key) {
@@ -117,16 +108,16 @@ Node root;
         return current;
     }
 
-
-     //Precondition: key is a integer.
-      //Postcondition: Returns true if key exists in the BST, false otherwise.
+    // Precondition: key is a integer.
+    // Postcondition: Returns true if key exists in the BST, false otherwise.
 
     boolean search(int key) {
         return searchHelper(root, key);
     }
 
-     //Precondition: current is null or the root of a subtree
-     //Postcondition: returns true if key is found in the subtree rooted at current, false otherwise.
+    // Precondition: current is null or the root of a subtree
+    // Postcondition: returns true if key is found in the subtree rooted at current,
+    // false otherwise.
 
     private boolean searchHelper(Node current, int key) {
         if (current == null) {
@@ -141,13 +132,12 @@ Node root;
         return searchHelper(current.right, key);
     }
 
-
-        public void remove(int key) {
+    public void remove(int key) {
         root = removeHelper(root, key);
     }
 
-     //Precondition: current is null or the root of BST and key is an integer.
-     //Postcondition: removes the node containing key
+    // Precondition: current is null or the root of BST and key is an integer.
+    // Postcondition: removes the node containing key
 
     private Node removeHelper(Node current, int key) {
         if (current == null) {
@@ -159,18 +149,18 @@ Node root;
         } else if (key > current.key) {
             current.right = removeHelper(current.right, key);
         } else {
-            //Leaf node
+            // Leaf node
             if (current.left == null && current.right == null) {
                 return null;
             }
-            //One child
+            // One child
             if (current.left == null) {
                 return current.right;
             }
             if (current.right == null) {
                 return current.left;
             }
-            //Two child
+            // Two child
             Node successor = current.right;
             while (successor.left != null) {
                 successor = successor.left;
@@ -181,58 +171,61 @@ Node root;
         return current;
     }
 
+    // Pre con: none
+    // post con: string of BST is returned
+    public String toString() {
+        ArrayList<ArrayList<Integer>> result = new ArrayList<>();
+        toStringHelper(root, 0, result);
+        String jian = "";
 
-    //Pre con: none
-    //post con: string of BST is returned
-    public String toString(){
-    ArrayList<ArrayList<Integer>> result = new ArrayList<>();
-    toStringHelper(root, 0, result);
-    String jian = "";
-    
-    for (int i = 0; i < result.size(); i++) {
-        for (int j = 0; j < result.get(i).size(); j++) {
-            jian += result.get(i).get(j) + " ";
-        }
+        for (int i = 0; i < result.size(); i++) {
+            for (int j = 0; j < result.get(i).size(); j++) {
+                jian += result.get(i).get(j) + " ";
+            }
             jian += "\n";
+        }
+
+        return jian;
     }
 
-
-    return jian;
-}
-
-    //pre con: valid tree
-    //post con:output is returned with the nodes of each level separated
-    private void toStringHelper(Node node, int level, ArrayList<ArrayList<Integer>> output){
+    // pre con: valid tree
+    // post con:output is returned with the nodes of each level separated
+    private void toStringHelper(Node node, int level, ArrayList<ArrayList<Integer>> output) {
         if (node == null) {
-        return;
+            return;
         }
 
-        if(level>=output.size()){
+        if (level >= output.size()) {
             output.add(new ArrayList<>());
         }
         output.get(level).add(node.key);
-        toStringHelper(node.left,level+1,output);
-        toStringHelper(node.right,level+1,output);
+        toStringHelper(node.left, level + 1, output);
+        toStringHelper(node.right, level + 1, output);
 
     }
-    // rotates the tree such that the subRoot is replaced with it's right child with subRoot becoming the left child of the new subRoot. prev now points to the new subRoot.
+    // rotates the tree such that the subRoot is replaced with it's right child with
+    // subRoot becoming the left child of the new subRoot. prev now points to the
+    // new subRoot.
 
-    private void rotateLeft(Node subRoot, Node prev){
-        Node temp;
-        Node prev;
-        Node curr;
-        Node next;
+    private void rotateLeft(Node subRoot, Node prev) {
+        Node newRoot= subRoot.right;
+        subRoot.right=newRoot.left;
+        newRoot.left=subRoot;
+
+        if(prev==null){
+             
+        }
     }
 
+    // rotates the tree such that the subRoot is replaced with it's left child with
+    // subRoot becoming the right child of the new subRoot. prev now points to the
+    // new subRoot.
 
-
-// rotates the tree such that the subRoot is replaced with it's left child with subRoot becoming the right child of the new subRoot. prev now points to the new subRoot.
-
-    private void rotateRight(Node subRoot, Node prev){
+    private void rotateRight(Node subRoot, Node prev) {
 
     }
 
-    public static void main(String []args){
+    public static void main(String[] args) {
         BST whatever = new BST();
         whatever.insert(20);
         whatever.insert(50);
@@ -243,6 +236,3 @@ Node root;
         whatever.toString();
     }
 }
-
-
-
