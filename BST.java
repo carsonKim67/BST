@@ -208,18 +208,18 @@ public class BST {
     // new subRoot.
 
     private void rotateLeft(Node subRoot, Node prev) {
-        Node newRoot= subRoot.right;
-        subRoot.right=newRoot.left;
-        newRoot.left=subRoot;
+        Node newRoot = subRoot.right;
+        subRoot.right = newRoot.left;
+        newRoot.left = subRoot;
 
-        if(prev==null){
+        if (prev == null) {
             root = newRoot;
         }
-        if(prev.right==subRoot){
-            prev.right=newRoot;
+        if (prev.right == subRoot) {
+            prev.right = newRoot;
         }
-        if(prev.left==subRoot){
-            prev.left=newRoot;
+        if (prev.left == subRoot) {
+            prev.left = newRoot;
         }
     }
 
@@ -228,19 +228,73 @@ public class BST {
     // new subRoot.
 
     private void rotateRight(Node subRoot, Node prev) {
-        Node newRoot=subRoot.left;
-        subRoot.left=newRoot.right;
-        newRoot.left=subRoot;
+        Node newRoot = subRoot.left;
+        subRoot.left = newRoot.right;
+        newRoot.left = subRoot;
 
-        if(prev==null){
-        root = newRoot;
+        if (prev == null) {
+            root = newRoot;
         }
-        if(prev.right==subRoot){
-            prev.right=newRoot;
+        if (prev.right == subRoot) {
+            prev.right = newRoot;
         }
-        if(prev.left==subRoot){
-            prev.left=newRoot;
+        if (prev.left == subRoot) {
+            prev.left = newRoot;
         }
+    }
+
+    // returns the height of the node
+
+    /*
+     * Please note*** We defined height as
+     * "the number of vertices below the input node in the longest path to a leaf"
+     * which is the more mathematical definition. However for figuring out the
+     * balance of our tree it will be a lot easier to define height as
+     * "the number of nodes (including the input node) in the longest path from the node to a leaf"
+     * . I recommend coding this using the latter definition.
+     */
+
+    private int height(Node node) {
+        int countLeft=0;
+        int countRight=0;
+
+        if(node==null){
+            return 0;
+        }
+        if(node.right==null&& node.left==null){
+            return 1;
+        }
+
+        if(node.left!=null){
+            countLeft=height(node.left)+1;
+        }
+
+        if(node.right!=null){
+            countRight=height(node.right)+1;
+        }
+
+        if(countRight>countLeft){
+            return countRight;
+        }
+        else{
+            return countLeft;
+        }
+    }
+
+    // returns the balance at the specified node
+
+    private int balance(Node node) {
+        int countLeft=0;
+        int countRight=0;
+
+        if(node.left!=null){
+            countLeft=balance(node.left)+1;
+        }
+
+        if(node.right!=null){
+            countRight=balance(node.right)+1;
+        }
+        return countRight-countLeft;
     }
 
     public static void main(String[] args) {
