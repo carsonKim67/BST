@@ -254,6 +254,8 @@ public class BST {
      * . I recommend coding this using the latter definition.
      */
 
+    //pre con: none
+    //post con: returns the height of the longest path from the given node
     private int height(Node node) {
         int countLeft=0;
         int countRight=0;
@@ -283,18 +285,10 @@ public class BST {
 
     // returns the balance at the specified node
 
+    //pre condition: none
+    //Post Con: returns the balance of the node
     private int balance(Node node) {
-        int countLeft=0;
-        int countRight=0;
-
-        if(node.left!=null){
-            countLeft=balance(node.left)+1;
-        }
-
-        if(node.right!=null){
-            countRight=balance(node.right)+1;
-        }
-        return countRight-countLeft;
+        return height(node.right)-height(node.left);
     }
 
     public static void main(String[] args) {
@@ -305,6 +299,8 @@ public class BST {
         whatever.insert(10);
         whatever.insert(12);
         whatever.printTree();
+        System.out.println(whatever.height(whatever.root));
+        System.out.println(whatever.balance(whatever.root));
         whatever.toString();
     }
 }
