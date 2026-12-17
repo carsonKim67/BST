@@ -291,6 +291,7 @@ public class BST {
         return height(node.right)-height(node.left);
     }
 
+
     public static void main(String[] args) {
         BST whatever = new BST();
         whatever.insert(20);
