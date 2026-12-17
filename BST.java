@@ -301,6 +301,12 @@ public class BST {
         whatever.printTree();
         System.out.println(whatever.height(whatever.root));
         System.out.println(whatever.balance(whatever.root));
+        whatever.remove(12);
+        whatever.printTree();
+        whatever.remove(20);
+        whatever.printTree();
+        whatever.remove(50);
+        whatever.printTree();
         whatever.toString();
     }
 }
