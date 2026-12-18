@@ -83,7 +83,7 @@ public class BST {
     // Precondition: key is a valid integer.
     // Postcondition: Inserts key into the BST
     void insert(int key) {
-        root = insertHelper(root, key);
+        root = insertHelper(root, null, key);
     }
 
     // Precondition: current is null or the root of a valid BST subtree; key is an
@@ -92,17 +92,29 @@ public class BST {
     // Node,
     // and returns the updated subtree root.
 
-    private Node insertHelper(Node current, int key) {
+    private Node insertHelper(Node current, Node prev, int key) {
         // empty spot where the new node belongs
         if (current == null) {
             return new Node(key);
         }
-
         // go left if smaller, right if larger
         if (key < current.key) {
-            current.left = insertHelper(current.left, key);
+            current.left = insertHelper(current.left, current, key);
         } else if (key > current.key) {
-            current.right = insertHelper(current.right, key);
+            current.right = insertHelper(current.right, current, key);
+        }
+        int bf = balance(current);
+
+        if (bf > 1) {
+            if (balance(current.left) < 0) {
+                rotateLeft(current.left, current);
+            }
+            rotateRight(current, prev);
+        } else if (bf < -1) {
+            if (balance(current.right) > 0) {
+                rotateRight(current.right, current);
+            }
+            rotateLeft(current, prev);
         }
 
         return current;
@@ -254,43 +266,41 @@ public class BST {
      * . I recommend coding this using the latter definition.
      */
 
-    //pre con: none
-    //post con: returns the height of the longest path from the given node
+    // pre con: none
+    // post con: returns the height of the longest path from the given node
     private int height(Node node) {
-        int countLeft=0;
-        int countRight=0;
+        int countLeft = 0;
+        int countRight = 0;
 
-        if(node==null){
+        if (node == null) {
             return 0;
         }
-        if(node.right==null&& node.left==null){
+        if (node.right == null && node.left == null) {
             return 1;
         }
 
-        if(node.left!=null){
-            countLeft=height(node.left)+1;
+        if (node.left != null) {
+            countLeft = height(node.left) + 1;
         }
 
-        if(node.right!=null){
-            countRight=height(node.right)+1;
+        if (node.right != null) {
+            countRight = height(node.right) + 1;
         }
 
-        if(countRight>countLeft){
+        if (countRight > countLeft) {
             return countRight;
-        }
-        else{
+        } else {
             return countLeft;
         }
     }
 
     // returns the balance at the specified node
 
-    //pre condition: none
-    //Post Con: returns the balance of the node
+    // pre condition: none
+    // Post Con: returns the balance of the node
     private int balance(Node node) {
-        return height(node.right)-height(node.left);
+        return height(node.right) - height(node.left);
     }
-
 
     public static void main(String[] args) {
         BST whatever = new BST();
