@@ -83,7 +83,12 @@ public class BST {
     // Precondition: key is a valid integer.
     // Postcondition: Inserts key into the BST
     void insert(int key) {
-        root = insertHelper(root, null, key);
+        if(root == null){
+            root = new Node(key);
+        }
+        else{
+         insertHelper(null ,root, key);
+        }
     }
 
     // Precondition: current is null or the root of a valid BST subtree; key is an
@@ -92,31 +97,24 @@ public class BST {
     // Node,
     // and returns the updated subtree root.
 
-    private Node insertHelper(Node current, Node prev, int key) {
+    private Node insertHelper(Node prev, Node current, int key) {
         // empty spot where the new node belongs
         if (current == null) {
             return new Node(key);
         }
         // go left if smaller, right if larger
         if (key < current.key) {
-            current.left = insertHelper(current.left, current, key);
+            System.out.println("inserting on the left");
+            current.left = insertHelper(current, current.left, key);
+            
         } else if (key > current.key) {
-            current.right = insertHelper(current.right, current, key);
+            System.out.println("inserting on the right");
+            current.right = insertHelper(current, current.right, key);
+  
         }
-        int bf = balance(current);
-
-        if (bf > 1) {
-            if (balance(current.left) < 0) {
-                rotateLeft(current.left, current);
-            }
-            rotateRight(current, prev);
-        } else if (bf < -1) {
-            if (balance(current.right) > 0) {
-                rotateRight(current.right, current);
-            }
-            rotateLeft(current, prev);
-        }
-
+        System.out.println("done inserting so recurring back up node: "+current.key);
+        //TODO: something around here
+        updateBalance(current, prev);
         return current;
     }
 
@@ -224,15 +222,18 @@ public class BST {
         subRoot.right = newRoot.left;
         newRoot.left = subRoot;
 
+        System.out.println("new root is "+newRoot.key);
         if (prev == null) {
+            System.out.println("reassigned root to "+newRoot.key);
             root = newRoot;
         }
-        if (prev.right == subRoot) {
+        else if (prev.right == subRoot) {
             prev.right = newRoot;
         }
-        if (prev.left == subRoot) {
+        else {
             prev.left = newRoot;
         }
+      //  printTree();
     }
 
     // rotates the tree such that the subRoot is replaced with it's left child with
@@ -244,6 +245,7 @@ public class BST {
         subRoot.left = newRoot.right;
         newRoot.left = subRoot;
 
+ 
         if (prev == null) {
             root = newRoot;
         }
@@ -302,22 +304,36 @@ public class BST {
         return height(node.right) - height(node.left);
     }
 
+    private void updateBalance(Node curr, Node prev){
+        //do nothing
+        if(balance(curr)>=2){
+            rotateLeft(curr,prev);
+        }
+        else if(balance(curr)<=-2){
+            rotateRight(curr,prev);
+        }
+        printTree();
+    }
+
     public static void main(String[] args) {
         BST whatever = new BST();
+        // whatever.insert(20);
+        // whatever.insert(40);
+        // whatever.insert(50);
+        whatever.insert(30);
         whatever.insert(20);
-        whatever.insert(50);
-        whatever.insert(40);
         whatever.insert(10);
-        whatever.insert(12);
+        // whatever.insert(10);
+        // whatever.insert(12);
         whatever.printTree();
-        System.out.println(whatever.height(whatever.root));
-        System.out.println(whatever.balance(whatever.root));
-        whatever.remove(12);
-        whatever.printTree();
-        whatever.remove(20);
-        whatever.printTree();
-        whatever.remove(50);
-        whatever.printTree();
-        whatever.toString();
+        // System.out.println(whatever.height(whatever.root));
+        // System.out.println(whatever.balance(whatever.root));
+        // whatever.remove(12);
+        // whatever.printTree();
+        // whatever.remove(20);
+        // whatever.printTree();
+        // whatever.remove(50);
+        // whatever.printTree();
+        // whatever.toString();
     }
 }
